@@ -5,8 +5,9 @@ GitHub Pages (`.nojekyll`, `CNAME`). Push to master and the live site updates wi
 
 ## Update content
 
-1. Edit `src/content.json`. Entries appear in file order. A `policy` entry with `"section": "ado"` goes
-   to the Asian Development Outlook list at the foot of the Policy work tab.
+1. Edit `src/content.json`. Entries appear in file order. `research` and `policy` entries carry a
+   `"section"` id that must match an id under `sections` in `content.json`; the groups render in the order
+   listed there. Blog posts live in the `blogs` list.
 2. Run `python -I src/build_site.py` (standard library only; any working directory).
 3. Commit `src/content.json` and `index.html` together.
 
@@ -29,6 +30,7 @@ GitHub Pages (`.nojekyll`, `CNAME`). Push to master and the live site updates wi
 | Policy work | `index.html#policy` |
 | Codes | `index.html#codes` |
 | HetLearn Toolbox | `index.html#hetlearn` |
+| Blogs | `index.html#blogs` |
 
 ## Redirect stubs
 
@@ -38,6 +40,7 @@ GitHub Pages (`.nojekyll`, `CNAME`). Push to master and the live site updates wi
 | `policy.html` | `index.html#policy` |
 | `code.html` | `index.html#codes` |
 | `hetlearn.html` | `index.html#hetlearn` |
+| `blogs.html` | `index.html#blogs` |
 | `contact.html` | `index.html` (contact details are in the profile card) |
 
 Each stub redirects by script and by meta refresh, carries a canonical link and shows one fallback
@@ -45,7 +48,7 @@ link. They hold no content.
 
 ## Files
 
-- `index.html` (generated), the five redirect stubs, `src/` (content and builder).
+- `index.html` (generated), the six redirect stubs, `src/` (content and builder).
 - `img/tolga.jpg` (photo) and `doc/CV_tolga.pdf` (CV), linked from the page; `doc/ozdenwouters2020_draft.pdf`
   is the paper draft linked from the Research tab.
 - Kept although the page does not link them, because outside pages may: the older paper drafts and the BLE
@@ -56,3 +59,5 @@ The Start Bootstrap template files (`vendor/`, `scss/`, `js/`, npm and gulp buil
 22 October 2026.
 
 Restructured on 22 October 2026 from six hand-written pages into one generated page.
+
+Reorganized on 4 November 2026: titled sections on Research and Policy work, new Blogs tab.
