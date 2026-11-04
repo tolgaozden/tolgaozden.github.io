@@ -7,10 +7,11 @@ Run:  python -I src/build_site.py
 What it does
 ------------
 Reads src/content.json and writes index.html at the repository root: one page with a sticky
-profile card on the left and five tabs on the right (Research, Policy work, Codes, HetLearn
-Toolbox, Blogs). Every tab is a plain list rendered here at build time, so the page's JavaScript
-only switches tabs and the day/night theme. Each tab has a deep link: index.html#research,
-#policy, #codes, #hetlearn and #blogs.
+profile card on the left and six tabs on the right (Research, Policy work, Codes, HetLearn
+Toolbox, Blogs, CV). Every tab is a plain list rendered here at build time, so the page's
+JavaScript only switches tabs and the day/night theme. Each tab has a deep link:
+index.html#research, #policy, #codes, #hetlearn, #blogs and #cv. A panel's heading is its tab
+label unless "panel_titles" gives another one for that tab id (optional).
 
 index.html is generated. Hand edits to it are overwritten on the next run; change
 src/content.json (content) or this script (layout, colors, fonts) instead.
@@ -20,7 +21,9 @@ To add an item
 1. In src/content.json, copy an entry in "research", "policy", "codes" or "blogs" and edit the
    copy. Entries appear in file order. Research and policy entries carry a "section" id that
    must match an id in content["sections"][tab]; sections render as titled groups in the order
-   listed there, and an unknown id is an error. Blog posts live in the "blogs" list.
+   listed there, and an unknown id is an error. Blog posts live in the "blogs" list. The "cv"
+   object holds the CV tab: "employment" and "education" lists, grouped by
+   content["sections"]["cv"], and the "pdf" link shown below them.
 2. Run  python -I src/build_site.py .
 3. Commit src/content.json and index.html together.
 
@@ -61,6 +64,7 @@ DAY = {
     "boe_bg": "#CCFBF1", "boe_fg": "#0F766E",
     "adb_bg": "#E2E8F0", "adb_fg": "#475569",
     "suerf_bg": "#E0E7FF", "suerf_fg": "#3730A3",
+    "nbb_bg": "#FCE7F3", "nbb_fg": "#BE185D",
     # page, cards, text, accent
     "bg": "#E9EDF3", "card": "#FFFFFF", "text": "#111827", "muted": "#5B6472", "border": "#D2D9E4",
     "accent": "#7C3AED", "accent_hover": "#6D28D9", "accent_soft": "#EDE9FE", "on_accent": "#FFFFFF",
@@ -94,6 +98,7 @@ NIGHT = {
     "boe_bg": "#12302D", "boe_fg": "#8BD6CB",
     "adb_bg": "#222D3D", "adb_fg": "#B8C2D0",
     "suerf_bg": "#1A2A3F", "suerf_fg": "#A9C1E0",
+    "nbb_bg": "#3A1D2E", "nbb_fg": "#F0A8C8",
     # page, cards, text, accent
     "bg": "#0E1522", "card": "#161F2E", "text": "#E9E5DC", "muted": "#97A1B2", "border": "#263247",
     "accent": "#D4A24C", "accent_hover": "#E2B565", "accent_soft": "#2C2416", "on_accent": "#17110A",
@@ -228,7 +233,6 @@ svg.st { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: roun
 .social a:hover { border-color: var(--accent); color: var(--link); background: var(--accent-soft); }
 .social svg { width: 18px; height: 18px; fill: currentColor; }
 .social svg.st { fill: none; }
-.social .cv { font-family: var(--font-ui); font-size: 12px; font-weight: 700; letter-spacing: .02em; }
 
 /* day/night switch, sun over moon: the knob sits under the active icon; its position comes from the theme tokens */
 .daynight {
@@ -248,7 +252,7 @@ svg.st { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: roun
 
 /* tabs */
 .tabs { margin-bottom: 28px; }
-.tab-row { display: flex; gap: 8px; }
+.tab-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .tab {
   flex: 1 1 0; min-width: max-content; padding: 12px 18px; text-align: center; white-space: nowrap;
   font-size: 14px; font-weight: 600; border: 1px solid var(--border); border-radius: 10px;
@@ -289,6 +293,7 @@ svg.st { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: roun
 .tag.boe { background: var(--boe-bg); color: var(--boe-fg); }
 .tag.adb { background: var(--adb-bg); color: var(--adb-fg); }
 .tag.suerf { background: var(--suerf-bg); color: var(--suerf-fg); }
+.tag.nbb { background: var(--nbb-bg); color: var(--nbb-fg); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; }
 .chip { padding: 2px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 500; border: 1px solid var(--border); background: var(--bg); color: var(--muted); }
 .links { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; }
@@ -317,6 +322,8 @@ svg.st { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: roun
 /* sub-items of one entry (e.g. ADO boxes) */
 .log-subs { list-style: none; padding-top: 8px; font-size: 12px; color: var(--muted); line-height: 1.6; display: flex; flex-direction: column; gap: 2px; }
 .log-subs .bx { color: var(--text); font-weight: 600; margin-right: 6px; }
+/* CV tab: PDF link below the groups */
+.cv-pdf { padding-top: 24px; }
 
 /* footer */
 .footer {
@@ -346,7 +353,7 @@ svg.st { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: roun
   .tab { padding: 10px 12px; font-size: 13px; }
   .log { padding: 14px 16px; }
 }
-@media (max-width: 520px) {  /* five tabs no longer fit on one line: two by two, the last one full width */
+@media (max-width: 520px) {  /* six tabs: two by two; an odd last tab spans the row */
   .tab-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tab { min-width: 0; white-space: normal; }
   .tab:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -457,7 +464,7 @@ def _log(title, url, tag, tag_cls, year, venue, extra, body, links):
     """One entry: title (linked when url), meta row (tag, year, venue in italics, extra), body, link pills.
     `extra` and `body` are HTML."""
     t = f"<a {_href(url)}>{esc(title)}</a>" if url else esc(title)
-    meta = f'<span class="tag {esc(tag_cls)}">{esc(tag)}</span>'
+    meta = f'<span class="tag {esc(tag_cls)}">{esc(tag)}</span>' if tag else ""
     if year:
         meta += f"<span>{esc(year)}</span>"
     if venue:
@@ -481,7 +488,8 @@ def _grouped(entries, sections, render_one):
     ids = [s["id"] for s in sections]
     for e in entries:
         if e.get("section") not in ids:
-            raise ValueError(f'unknown section {e.get("section")!r} on entry {e["title"]!r} (expected one of {ids})')
+            raise ValueError(f'unknown section {e.get("section")!r} on entry '
+                             f'{e.get("title") or e.get("degree") or e.get("institution")!r} (expected one of {ids})')
     out = []
     for s in sections:
         items = [render_one(e) for e in entries if e["section"] == s["id"]]
@@ -492,7 +500,7 @@ def _grouped(entries, sections, render_one):
 
 
 def _panels(content):
-    """Inner HTML of the five panels, keyed by tab id. Entries keep content.json order within a group."""
+    """Inner HTML of the six panels, keyed by tab id. Entries keep content.json order within a group."""
     research = _grouped(
         content["research"], content["sections"]["research"],
         lambda r: _log(r["title"], (_primary(r["links"]) or {}).get("url"), r["label"], r["status"], r["year"],
@@ -505,6 +513,14 @@ def _panels(content):
         _log(b["title"], (_primary(b["links"]) or {}).get("url"), b["institution"], b["inst_abbr"].lower(), b["date"],
              b["venue"], b["coauthors"], "", _links(b["links"]))
         for b in content["blogs"])
+    C = content["cv"]
+    cv = _grouped(
+        C["employment"] + C["education"], content["sections"]["cv"],
+        lambda e: _log(e["institution"], None, e["inst_abbr"], e["inst_abbr"].lower(), e["years"], e["position"],
+                       esc(e["city"]), _subs(e.get("roles")), "")
+        if e["section"] == "employment" else
+        _log(e["degree"], None, "", "", e["years"], e["institution"], esc(e["city"]), "", ""))
+    cv += f'<div class="links cv-pdf"><a class="lnk primary" {_href(C["pdf"]["url"])}>{esc(C["pdf"]["label"])}</a></div>'
     kind = {"codes": "Codes", "replication": "Replication"}
     codes = []
     for k in content["codes"]:
@@ -527,13 +543,15 @@ def _panels(content):
         "codes": f'<div class="log-list">{"".join(codes)}</div>',
         "hetlearn": f'<div class="log-list">{het}</div>',
         "blogs": f'<div class="log-list">{blogs}</div>',
+        "cv": cv,
     }
 
 
 def render(content):
     p, L = content["profile"], content["profile"]["links"]
     tabs = content["tabs"]
-    order = ["research", "policy", "codes", "hetlearn", "blogs"]
+    titles = content.get("panel_titles", {})  # panel headings that differ from the tab label
+    order = ["research", "policy", "codes", "hetlearn", "blogs", "cv"]
     inner = _panels(content)
     tab_btns = "".join(
         f'<button type="button" class="tab" role="tab" id="tab-{k}" data-tab="{k}" aria-controls="panel-{k}" '
@@ -541,7 +559,7 @@ def render(content):
         for i, k in enumerate(order))
     panels = "".join(
         f'<section class="panel" id="panel-{k}" role="tabpanel" aria-labelledby="tab-{k}" tabindex="0"{"" if i == 0 else " hidden"}>'
-        f'<h2 class="section-title">{esc(tabs[k])}</h2>{inner[k]}</section>'
+        f'<h2 class="section-title">{esc(titles.get(k, tabs[k]))}</h2>{inner[k]}</section>'
         for i, k in enumerate(order))
     bio = "".join(f"<p>{b}</p>" for b in p["bio"])
     emails = "".join(f'<a href="mailto:{esc(e)}">{esc(e)}</a>' for e in p["emails"])
@@ -552,8 +570,7 @@ def render(content):
         f'<a href="{esc(L["github"])}" {ext} aria-label="GitHub" title="GitHub">{ICONS["gh"]}</a>'
         f'<a href="{esc(L["scholar"])}" {ext} aria-label="Google Scholar" title="Google Scholar">{ICONS["scholar"]}</a>'
         f'<a href="{esc(L["linkedin"])}" {ext} aria-label="LinkedIn" title="LinkedIn">{ICONS["linkedin"]}</a>'
-        f'<a href="{esc(L["adb_blog"])}" {ext} aria-label="Asian Development Blog" title="Asian Development Blog">{ICONS["blog"]}</a>'
-        f'<a href="{esc(L["cv"])}" {ext} aria-label="CV (PDF)" title="CV (PDF)"><span class="cv">CV</span></a>')
+        f'<a href="{esc(L["adb_blog"])}" {ext} aria-label="Asian Development Blog" title="Asian Development Blog">{ICONS["blog"]}</a>')
     year = p["updated"].split()[-1]
     parts = p["meta"].split(" · ")
     meta = " ".join(f"<span>{esc(x)}{' ·' if i < len(parts) - 1 else ''}</span>" for i, x in enumerate(parts))
