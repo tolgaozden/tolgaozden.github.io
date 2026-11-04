@@ -7,19 +7,20 @@ Run:  python -I src/build_site.py
 What it does
 ------------
 Reads src/content.json and writes index.html at the repository root: one page with a sticky
-profile card on the left and four tabs on the right (Research, Policy work, Codes, HetLearn
-Toolbox). Every tab is a plain list rendered here at build time, so the page's JavaScript only
-switches tabs and the day/night theme. Each tab has a deep link: index.html#research, #policy,
-#codes and #hetlearn.
+profile card on the left and five tabs on the right (Research, Policy work, Codes, HetLearn
+Toolbox, Blogs). Every tab is a plain list rendered here at build time, so the page's JavaScript
+only switches tabs and the day/night theme. Each tab has a deep link: index.html#research,
+#policy, #codes, #hetlearn and #blogs.
 
 index.html is generated. Hand edits to it are overwritten on the next run; change
 src/content.json (content) or this script (layout, colors, fonts) instead.
 
 To add an item
 --------------
-1. In src/content.json, copy an entry in "research", "policy" or "codes" and edit the copy.
-   Entries appear in file order. A "policy" entry with "section": "ado" goes to the Asian
-   Development Outlook list at the foot of the Policy work tab.
+1. In src/content.json, copy an entry in "research", "policy", "codes" or "blogs" and edit the
+   copy. Entries appear in file order. Research and policy entries carry a "section" id that
+   must match an id in content["sections"][tab]; sections render as titled groups in the order
+   listed there, and an unknown id is an error. Blog posts live in the "blogs" list.
 2. Run  python -I src/build_site.py .
 3. Commit src/content.json and index.html together.
 
@@ -50,6 +51,7 @@ DAY = {
     "pub_bg": "#DCFCE7", "pub_fg": "#15803D", "pub_dot": "#22C55E",
     "wp_bg": "#DBEAFE", "wp_fg": "#1D4ED8",
     "rev_bg": "#FEF3C7", "rev_fg": "#B45309",
+    "wip_bg": "#F3E8FF", "wip_fg": "#7E22CE",
     "tool_bg": "var(--accent-soft)", "tool_fg": "var(--link)",
     "repl_bg": "#E2E8F0", "repl_fg": "#334155",
     # tags: institutions (Policy work tab)
@@ -58,6 +60,7 @@ DAY = {
     "dnb_bg": "#FFEDD5", "dnb_fg": "#C2410C",
     "boe_bg": "#CCFBF1", "boe_fg": "#0F766E",
     "adb_bg": "#E2E8F0", "adb_fg": "#475569",
+    "suerf_bg": "#E0E7FF", "suerf_fg": "#3730A3",
     # page, cards, text, accent
     "bg": "#E9EDF3", "card": "#FFFFFF", "text": "#111827", "muted": "#5B6472", "border": "#D2D9E4",
     "accent": "#7C3AED", "accent_hover": "#6D28D9", "accent_soft": "#EDE9FE", "on_accent": "#FFFFFF",
@@ -81,6 +84,7 @@ NIGHT = {
     "pub_bg": "#0F3326", "pub_fg": "#7EE0AE", "pub_dot": "#3CCB82",
     "wp_bg": "#172B47", "wp_fg": "#9DBDEB",
     "rev_bg": "#3A2A10", "rev_fg": "#F2C66D",
+    "wip_bg": "#2A2333", "wip_fg": "#CDB8E6",
     "tool_bg": "var(--accent-soft)", "tool_fg": "var(--link)",
     "repl_bg": "#222D3D", "repl_fg": "#B8C2D0",
     # tags: institutions (Policy work tab)
@@ -89,6 +93,7 @@ NIGHT = {
     "dnb_bg": "#3A2512", "dnb_fg": "#F2B77F",
     "boe_bg": "#12302D", "boe_fg": "#8BD6CB",
     "adb_bg": "#222D3D", "adb_fg": "#B8C2D0",
+    "suerf_bg": "#1A2A3F", "suerf_fg": "#A9C1E0",
     # page, cards, text, accent
     "bg": "#0E1522", "card": "#161F2E", "text": "#E9E5DC", "muted": "#97A1B2", "border": "#263247",
     "accent": "#D4A24C", "accent_hover": "#E2B565", "accent_soft": "#2C2416", "on_accent": "#17110A",
@@ -158,6 +163,7 @@ ICONS = {
     "linkedin": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 10h4v11H3zM9.5 10h3.8v1.6c.6-1 1.9-1.9 3.8-1.9 4 0 4.6 2.6 4.6 6V21h-4v-4.6c0-1.5 0-3.3-2-3.3s-2.3 1.6-2.3 3.2V21h-3.9z"/></svg>',
     "right": '<svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     "moon": '<svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>',
+    "blog": '<svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
     "sun": '<svg class="st" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',
 }
 
@@ -267,13 +273,14 @@ svg.st { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: roun
 .log-title a { color: inherit; text-decoration: none; }
 .log-title a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 .log-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 12px; color: var(--muted); }
-.log-meta a, .ado-meta a { color: inherit; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 2px; }
-.log-meta a:hover, .ado-meta a:hover { color: var(--link); text-decoration-color: currentColor; }
+.log-meta a { color: inherit; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 2px; }
+.log-meta a:hover { color: var(--link); text-decoration-color: currentColor; }
 .log-desc { font-family: var(--font-body); font-size: 12px; color: var(--muted); line-height: 1.6; padding-top: 8px; }
 .tag { padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; white-space: nowrap; background: var(--repl-bg); color: var(--repl-fg); }
 .tag.published { background: var(--pub-bg); color: var(--pub-fg); }
 .tag.wp { background: var(--wp-bg); color: var(--wp-fg); }
 .tag.review { background: var(--rev-bg); color: var(--rev-fg); }
+.tag.wip { background: var(--wip-bg); color: var(--wip-fg); }
 .tag.codes { background: var(--tool-bg); color: var(--tool-fg); }
 .tag.replication { background: var(--repl-bg); color: var(--repl-fg); }
 .tag.boc { background: var(--boc-bg); color: var(--boc-fg); }
@@ -281,6 +288,7 @@ svg.st { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: roun
 .tag.dnb { background: var(--dnb-bg); color: var(--dnb-fg); }
 .tag.boe { background: var(--boe-bg); color: var(--boe-fg); }
 .tag.adb { background: var(--adb-bg); color: var(--adb-fg); }
+.tag.suerf { background: var(--suerf-bg); color: var(--suerf-fg); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; }
 .chip { padding: 2px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 500; border: 1px solid var(--border); background: var(--bg); color: var(--muted); }
 .links { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; }
@@ -303,20 +311,12 @@ svg.st { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: roun
   background: var(--bg); border: 1px dashed var(--border); border-radius: 8px; padding: 10px 14px; margin-top: 14px;
 }
 
-/* policy: quieter ADO sub-list at the bottom */
-.ado { margin-top: 36px; }
-.ado-head { margin-bottom: 8px; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
-.ado-list { list-style: none; border: 1px solid var(--border); border-radius: var(--radius); }
-.ado-item { display: grid; grid-template-columns: 3.2em minmax(0, 1fr); gap: 2px 12px; padding: 12px 16px; }
-.ado-item + .ado-item { border-top: 1px solid var(--border); }
-.ado-yr { font-size: 11.5px; color: var(--muted); padding-top: 1px; }
-.ado-main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.ado-title { font-family: var(--font-title); font-size: 13px; font-weight: 600; line-height: 1.45; }
-.ado-meta { font-size: 11.5px; color: var(--muted); }
-.ado-boxes { list-style: none; font-size: 11.5px; color: var(--muted); line-height: 1.5; display: flex; flex-direction: column; gap: 1px; }
-.ado-boxes .bx { color: var(--text); font-weight: 600; margin-right: 4px; }
-.ado .links { padding-top: 4px; }
-.ado .lnk { font-size: 11px; padding: 1px 8px; }
+/* titled groups inside a tab (Research, Policy work) */
+.group + .group { margin-top: 32px; }
+.group-head { margin-bottom: 10px; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+/* sub-items of one entry (e.g. ADO boxes) */
+.log-subs { list-style: none; padding-top: 8px; font-size: 12px; color: var(--muted); line-height: 1.6; display: flex; flex-direction: column; gap: 2px; }
+.log-subs .bx { color: var(--text); font-weight: 600; margin-right: 6px; }
 
 /* footer */
 .footer {
@@ -346,9 +346,10 @@ svg.st { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: roun
   .tab { padding: 10px 12px; font-size: 13px; }
   .log { padding: 14px 16px; }
 }
-@media (max-width: 520px) {  /* four tabs no longer fit on one line: two by two, all visible */
+@media (max-width: 520px) {  /* five tabs no longer fit on one line: two by two, the last one full width */
   .tab-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tab { min-width: 0; white-space: normal; }
+  .tab:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
@@ -456,7 +457,9 @@ def _log(title, url, tag, tag_cls, year, venue, extra, body, links):
     """One entry: title (linked when url), meta row (tag, year, venue in italics, extra), body, link pills.
     `extra` and `body` are HTML."""
     t = f"<a {_href(url)}>{esc(title)}</a>" if url else esc(title)
-    meta = f'<span class="tag {esc(tag_cls)}">{esc(tag)}</span><span>{esc(year)}</span>'
+    meta = f'<span class="tag {esc(tag_cls)}">{esc(tag)}</span>'
+    if year:
+        meta += f"<span>{esc(year)}</span>"
     if venue:
         meta += f"<span><em>{esc(venue)}</em></span>"
     if extra:
@@ -464,32 +467,44 @@ def _log(title, url, tag, tag_cls, year, venue, extra, body, links):
     return f'<article class="log"><h3 class="log-title">{t}</h3><div class="log-meta">{meta}</div>{body}{links}</article>'
 
 
-def _ado_item(p):
-    boxes = "".join(f'<li><span class="bx">{esc(s["label"])}</span>{esc(s["title"])}'
+def _subs(subs):
+    """Sub-items of one entry (e.g. ADO boxes) as a quiet list; "" when there are none."""
+    items = "".join(f'<li><span class="bx">{esc(s["label"])}</span>{esc(s["title"])}'
                     + (f' ({esc(s["coauthors"])})' if s.get("coauthors") else "") + "</li>"
-                    for s in p.get("subs") or [])
-    boxes = f'<ul class="ado-boxes">{boxes}</ul>' if boxes else ""
-    co = f' · {p["coauthors"]}' if p.get("coauthors") else ""
-    return (f'<li class="ado-item"><span class="ado-yr">{esc(p["year"])}</span><div class="ado-main">'
-            f'<p class="ado-title">{esc(p["title"])}</p><p class="ado-meta"><em>{esc(p["venue"])}</em>{co}</p>'
-            f'{boxes}{_links(p["links"])}</div></li>')
+                    for s in subs or [])
+    return f'<ul class="log-subs">{items}</ul>' if items else ""
+
+
+def _grouped(entries, sections, render_one):
+    """Entries as titled groups, in the order of `sections` (list of {"id", "title"}); empty groups
+    are skipped. Every entry's "section" must be one of the ids."""
+    ids = [s["id"] for s in sections]
+    for e in entries:
+        if e.get("section") not in ids:
+            raise ValueError(f'unknown section {e.get("section")!r} on entry {e["title"]!r} (expected one of {ids})')
+    out = []
+    for s in sections:
+        items = [render_one(e) for e in entries if e["section"] == s["id"]]
+        if items:
+            out.append(f'<section class="group"><h3 class="group-head">{esc(s["title"])}</h3>'
+                       f'<div class="log-list">{"".join(items)}</div></section>')
+    return "".join(out)
 
 
 def _panels(content):
-    """Inner HTML of the four panels, keyed by tab id. Entries keep content.json order."""
-    research = "".join(
-        _log(r["title"], (_primary(r["links"]) or {}).get("url"), r["label"], r["status"], r["year"],
-             r["venue"] if r["venue"] != r["label"] else "", r["coauthors"], "", _links(r["links"]))
-        for r in content["research"])
-    main = [p for p in content["policy"] if p["section"] != "ado"]
-    ado = [p for p in content["policy"] if p["section"] == "ado"]
-    policy = "".join(
-        _log(p["title"], None, p["institution"], p["inst_abbr"].lower(), p["year"], p["venue"], p["coauthors"], "",
-             _links(p["links"]))
-        for p in main)
-    ado_html = (f'<section class="ado">'
-                f'<h3 class="ado-head">{esc(content["headings"]["ado"])}</h3>'
-                f'<ul class="ado-list">{"".join(_ado_item(p) for p in ado)}</ul></section>') if ado else ""
+    """Inner HTML of the five panels, keyed by tab id. Entries keep content.json order within a group."""
+    research = _grouped(
+        content["research"], content["sections"]["research"],
+        lambda r: _log(r["title"], (_primary(r["links"]) or {}).get("url"), r["label"], r["status"], r["year"],
+                       r["venue"] if r["venue"] != r["label"] else "", r["coauthors"], "", _links(r["links"])))
+    policy = _grouped(
+        content["policy"], content["sections"]["policy"],
+        lambda p: _log(p["title"], None, p["institution"], p["inst_abbr"].lower(), p["year"], p["venue"],
+                       p["coauthors"], _subs(p.get("subs")), _links(p["links"])))
+    blogs = "".join(
+        _log(b["title"], (_primary(b["links"]) or {}).get("url"), b["institution"], b["inst_abbr"].lower(), b["date"],
+             b["venue"], b["coauthors"], "", _links(b["links"]))
+        for b in content["blogs"])
     kind = {"codes": "Codes", "replication": "Replication"}
     codes = []
     for k in content["codes"]:
@@ -507,17 +522,18 @@ def _panels(content):
            + (f'<div class="links"><a class="lnk primary" {_href(hp["url"])}>{esc(hp["label"])}</a></div>' if hp else "")
            + (f'<p class="note">{H["note"]}</p>' if H.get("note") else "") + "</article>")
     return {
-        "research": f'<div class="log-list">{research}</div>',
-        "policy": f'<div class="log-list">{policy}</div>{ado_html}',
+        "research": research,
+        "policy": policy,
         "codes": f'<div class="log-list">{"".join(codes)}</div>',
         "hetlearn": f'<div class="log-list">{het}</div>',
+        "blogs": f'<div class="log-list">{blogs}</div>',
     }
 
 
 def render(content):
     p, L = content["profile"], content["profile"]["links"]
     tabs = content["tabs"]
-    order = ["research", "policy", "codes", "hetlearn"]
+    order = ["research", "policy", "codes", "hetlearn", "blogs"]
     inner = _panels(content)
     tab_btns = "".join(
         f'<button type="button" class="tab" role="tab" id="tab-{k}" data-tab="{k}" aria-controls="panel-{k}" '
@@ -536,6 +552,7 @@ def render(content):
         f'<a href="{esc(L["github"])}" {ext} aria-label="GitHub" title="GitHub">{ICONS["gh"]}</a>'
         f'<a href="{esc(L["scholar"])}" {ext} aria-label="Google Scholar" title="Google Scholar">{ICONS["scholar"]}</a>'
         f'<a href="{esc(L["linkedin"])}" {ext} aria-label="LinkedIn" title="LinkedIn">{ICONS["linkedin"]}</a>'
+        f'<a href="{esc(L["adb_blog"])}" {ext} aria-label="Asian Development Blog" title="Asian Development Blog">{ICONS["blog"]}</a>'
         f'<a href="{esc(L["cv"])}" {ext} aria-label="CV (PDF)" title="CV (PDF)"><span class="cv">CV</span></a>')
     year = p["updated"].split()[-1]
     parts = p["meta"].split(" · ")
