@@ -7,7 +7,9 @@ GitHub Pages (`.nojekyll`, `CNAME`). Push to master and the live site updates wi
 
 1. Edit `src/content.json`. Entries appear in file order. `research` and `policy` entries carry a
    `"section"` id that must match an id under `sections` in `content.json`; the groups render in the order
-   listed there. Blog posts live in the `blogs` list.
+   listed there. Blog posts live in the `blogs` list. The CV tab comes from the `cv` object: `employment`
+   and `education` lists, grouped by `sections.cv`, plus the `pdf` link. `panel_titles` optionally gives a
+   panel a heading other than its tab label (the CV tab is headed "Curriculum Vitae").
 2. Run `python -I src/build_site.py` (standard library only; any working directory).
 3. Commit `src/content.json` and `index.html` together.
 
@@ -31,6 +33,7 @@ GitHub Pages (`.nojekyll`, `CNAME`). Push to master and the live site updates wi
 | Codes | `index.html#codes` |
 | HetLearn Toolbox | `index.html#hetlearn` |
 | Blogs | `index.html#blogs` |
+| CV | `index.html#cv` |
 
 ## Redirect stubs
 
@@ -41,6 +44,7 @@ GitHub Pages (`.nojekyll`, `CNAME`). Push to master and the live site updates wi
 | `code.html` | `index.html#codes` |
 | `hetlearn.html` | `index.html#hetlearn` |
 | `blogs.html` | `index.html#blogs` |
+| `cv.html` | `index.html#cv` |
 | `contact.html` | `index.html` (contact details are in the profile card) |
 
 Each stub redirects by script and by meta refresh, carries a canonical link and shows one fallback
@@ -48,9 +52,10 @@ link. They hold no content.
 
 ## Files
 
-- `index.html` (generated), the six redirect stubs, `src/` (content and builder).
-- `img/tolga.jpg` (photo) and `doc/CV_tolga.pdf` (CV), linked from the page; `doc/ozdenwouters2020_draft.pdf`
-  is the paper draft linked from the Research tab.
+- `index.html` (generated), the seven redirect stubs, `src/` (content and builder).
+- `img/tolga.jpg` (photo), linked from the profile card; `doc/CV_tolga.pdf` (CV), linked from the CV tab
+  (no longer from the profile card); `doc/ozdenwouters2020_draft.pdf` is the paper draft linked from the
+  Research tab.
 - Kept although the page does not link them, because outside pages may: the older paper drafts and the BLE
   online appendix in `doc/`, `CV_pic.jpg`, `img/CV_pic.jpg` and `img/partywizard.gif`.
 - `CNAME` (custom domain) and `.nojekyll` (serve files as they are).
@@ -61,3 +66,5 @@ The Start Bootstrap template files (`vendor/`, `scss/`, `js/`, npm and gulp buil
 Restructured on 22 October 2026 from six hand-written pages into one generated page.
 
 Reorganized on 4 November 2026: titled sections on Research and Policy work, new Blogs tab.
+
+CV tab added on 4 November 2026; the CV badge left the profile card.
