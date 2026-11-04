@@ -44,7 +44,7 @@
       },
       {
         "id": "analytical",
-        "title": "Analytical papers and chapters"
+        "title": "Analytical reports and chapters"
       },
       {
         "id": "wp",
@@ -175,6 +175,18 @@
       ]
     },
     {
+      "status": "wip",
+      "label": "Work in progress",
+      "year": "",
+      "title": "Adaptive Learning and Restricted Perceptions",
+      "venue": "Book chapter",
+      "venue_abbr": "",
+      "tile_kind": "draft",
+      "coauthors": "",
+      "links": [],
+      "section": "analytical"
+    },
+    {
       "status": "wp",
       "label": "Working paper",
       "year": "2024",
@@ -272,18 +284,6 @@
       "venue_abbr": "",
       "tile_kind": "draft",
       "coauthors": "with C. Hommes",
-      "links": [],
-      "section": "wip"
-    },
-    {
-      "status": "wip",
-      "label": "Work in progress",
-      "year": "",
-      "title": "Adaptive Learning and Restricted Perceptions",
-      "venue": "Book chapter",
-      "venue_abbr": "",
-      "tile_kind": "draft",
-      "coauthors": "",
       "links": [],
       "section": "wip"
     },
@@ -673,7 +673,7 @@
             "title": "Principal Economist"
           },
           {
-            "label": "2021–2024",
+            "label": "2021–2023",
             "title": "Senior Economist"
           }
         ]
