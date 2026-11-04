@@ -21,8 +21,7 @@
       "github": "https://github.com/tolgaozden",
       "scholar": "https://scholar.google.com/citations?user=ezvLgX8AAAAJ&hl=en&oi=ao",
       "linkedin": "https://www.linkedin.com/in/tolga-%C3%B6zden-8a509890/",
-      "adb_blog": "https://blogs.adb.org/author/tolga-ozden",
-      "cv": "https://tolgaozden.net/doc/CV_tolga.pdf"
+      "adb_blog": "https://blogs.adb.org/author/tolga-ozden"
     },
     "updated": "November 2026"
   },
@@ -31,7 +30,11 @@
     "policy": "Policy work",
     "codes": "Codes",
     "hetlearn": "HetLearn Toolbox",
-    "blogs": "Blogs"
+    "blogs": "Blogs",
+    "cv": "CV"
+  },
+  "panel_titles": {
+    "cv": "Curriculum Vitae"
   },
   "sections": {
     "research": [
@@ -60,6 +63,16 @@
       {
         "id": "other",
         "title": "Other policy work"
+      }
+    ],
+    "cv": [
+      {
+        "id": "employment",
+        "title": "Employment"
+      },
+      {
+        "id": "education",
+        "title": "Education"
       }
     ]
   },
@@ -110,34 +123,6 @@
         {
           "label": "DNB WP 714",
           "url": "https://www.dnb.nl/publicaties/publicaties-onderzoek/working-papers-2021/714-heterogeneous-expectations-and-the-business-cycle-at-the-effective-lower-bound/",
-          "primary": false
-        }
-      ],
-      "section": "published"
-    },
-    {
-      "status": "published",
-      "label": "Published",
-      "year": "2017",
-      "title": "Results of a Massive Experiment on Virtual Currency Endowments and Money Demand",
-      "venue": "PLoS One",
-      "venue_abbr": "PLoS",
-      "tile_kind": "journal",
-      "coauthors": "with <a href=\"http://mediaschool.indiana.edu/profile/?p=castro\" target=\"_blank\" rel=\"noopener\">E. Castronova</a>, N. Zivic, I. Andjelkovic and M. Dekic",
-      "links": [
-        {
-          "label": "Published version",
-          "url": "http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0186407",
-          "primary": true
-        },
-        {
-          "label": "News release",
-          "url": "https://news.iu.edu/stories/2017/10/iub/releases/25-virtual-world-mimics-real-world-behavior.html",
-          "primary": false
-        },
-        {
-          "label": "Short summary",
-          "url": "https://edwardcastronova.com/portfolio/an-experiment-with-575000-subjects/",
           "primary": false
         }
       ],
@@ -437,6 +422,33 @@
       "section": "selected"
     },
     {
+      "institution": "Published",
+      "inst_abbr": "published",
+      "year": "2017",
+      "title": "Results of a Massive Experiment on Virtual Currency Endowments and Money Demand",
+      "venue": "PLoS One (peer reviewed)",
+      "coauthors": "with <a href=\"http://mediaschool.indiana.edu/profile/?p=castro\" target=\"_blank\" rel=\"noopener\">E. Castronova</a>, N. Zivic, I. Andjelkovic and M. Dekic",
+      "links": [
+        {
+          "label": "Published version",
+          "url": "http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0186407",
+          "primary": true
+        },
+        {
+          "label": "News release",
+          "url": "https://news.iu.edu/stories/2017/10/iub/releases/25-virtual-world-mimics-real-world-behavior.html",
+          "primary": false
+        },
+        {
+          "label": "Short summary",
+          "url": "https://edwardcastronova.com/portfolio/an-experiment-with-575000-subjects/",
+          "primary": false
+        }
+      ],
+      "subs": [],
+      "section": "selected"
+    },
+    {
       "institution": "ADB",
       "inst_abbr": "ADB",
       "year": "2026",
@@ -628,6 +640,96 @@
       ]
     }
   ],
+  "cv": {
+    "pdf": {
+      "label": "Full CV (PDF)",
+      "url": "https://tolgaozden.net/doc/CV_tolga.pdf",
+      "primary": true
+    },
+    "employment": [
+      {
+        "section": "employment",
+        "years": "2026–present",
+        "institution": "Asian Development Bank",
+        "inst_abbr": "ADB",
+        "position": "Economist, Macroeconomic Research Division",
+        "city": "Manila",
+        "roles": []
+      },
+      {
+        "section": "employment",
+        "years": "2021–2026",
+        "institution": "Bank of Canada",
+        "inst_abbr": "BoC",
+        "position": "Model Development, Canadian Economic Analysis Department",
+        "city": "Ottawa",
+        "roles": [
+          {
+            "label": "2026",
+            "title": "Assistant Director"
+          },
+          {
+            "label": "2024–2025",
+            "title": "Principal Economist"
+          },
+          {
+            "label": "2021–2024",
+            "title": "Senior Economist"
+          }
+        ]
+      },
+      {
+        "section": "employment",
+        "years": "2020–2021",
+        "institution": "De Nederlandsche Bank",
+        "inst_abbr": "DNB",
+        "position": "Researcher",
+        "city": "Amsterdam",
+        "roles": []
+      },
+      {
+        "section": "employment",
+        "years": "2019–2020",
+        "institution": "Bank of England",
+        "inst_abbr": "BoE",
+        "position": "PhD intern, Prudential Regulation Directorate",
+        "city": "London",
+        "roles": []
+      },
+      {
+        "section": "employment",
+        "years": "2018–2019",
+        "institution": "National Bank of Belgium",
+        "inst_abbr": "NBB",
+        "position": "PhD intern, Research Department",
+        "city": "Brussels",
+        "roles": []
+      }
+    ],
+    "education": [
+      {
+        "section": "education",
+        "years": "2017–2021",
+        "degree": "PhD in Economics",
+        "institution": "University of Amsterdam",
+        "city": "Amsterdam"
+      },
+      {
+        "section": "education",
+        "years": "2015–2017",
+        "degree": "MPhil in Econometrics",
+        "institution": "Tinbergen Institute and University of Amsterdam",
+        "city": "Amsterdam"
+      },
+      {
+        "section": "education",
+        "years": "2011–2015",
+        "degree": "BA in Economics",
+        "institution": "Boğaziçi University",
+        "city": "Istanbul"
+      }
+    ]
+  },
   "hetlearn": {
     "title": "HetLearn Toolbox",
     "summary": "A MATLAB toolbox for forecasting and policy scenario analysis in DSGE models with bounded rationality and adaptive learning.",
