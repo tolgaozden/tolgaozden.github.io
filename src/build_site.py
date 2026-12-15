@@ -65,6 +65,7 @@ DAY = {
     "adb_bg": "#E2E8F0", "adb_fg": "#475569",
     "suerf_bg": "#E0E7FF", "suerf_fg": "#3730A3",
     "nbb_bg": "#FCE7F3", "nbb_fg": "#BE185D",
+    "seacen_bg": "#FEF3C7", "seacen_fg": "#92400E",
     # page, cards, text, accent
     "bg": "#E9EDF3", "card": "#FFFFFF", "text": "#111827", "muted": "#5B6472", "border": "#D2D9E4",
     "accent": "#7C3AED", "accent_hover": "#6D28D9", "accent_soft": "#EDE9FE", "on_accent": "#FFFFFF",
@@ -99,6 +100,7 @@ NIGHT = {
     "adb_bg": "#222D3D", "adb_fg": "#B8C2D0",
     "suerf_bg": "#1A2A3F", "suerf_fg": "#A9C1E0",
     "nbb_bg": "#3A1D2E", "nbb_fg": "#F0A8C8",
+    "seacen_bg": "#3A2E12", "seacen_fg": "#F2CF7A",
     # page, cards, text, accent
     "bg": "#0E1522", "card": "#161F2E", "text": "#E9E5DC", "muted": "#97A1B2", "border": "#263247",
     "accent": "#D4A24C", "accent_hover": "#E2B565", "accent_soft": "#2C2416", "on_accent": "#17110A",
@@ -294,6 +296,7 @@ svg.st { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: roun
 .tag.adb { background: var(--adb-bg); color: var(--adb-fg); }
 .tag.suerf { background: var(--suerf-bg); color: var(--suerf-fg); }
 .tag.nbb { background: var(--nbb-bg); color: var(--nbb-fg); }
+.tag.seacen { background: var(--seacen-bg); color: var(--seacen-fg); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; }
 .chip { padding: 2px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 500; border: 1px solid var(--border); background: var(--bg); color: var(--muted); }
 .links { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; }
