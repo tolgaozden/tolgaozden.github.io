@@ -627,6 +627,51 @@
     {
       "institution": "ADB",
       "inst_abbr": "ADB",
+      "date": "14 December 2026",
+      "title": "What a Slowdown in AI Spending Would Cost Developing Asia and the Pacific",
+      "venue": "Asian Development Blog",
+      "coauthors": "with R. Fernando",
+      "links": [
+        {
+          "label": "Read the post",
+          "url": "https://blogs.adb.org/blog/what-slowdown-ai-spending-would-cost-developing-asia-and-pacific",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "institution": "SEACEN",
+      "inst_abbr": "SEACEN",
+      "date": "1 December 2026",
+      "title": "When Debt Ties the Central Bank’s Hands",
+      "venue": "Suara SEACEN",
+      "coauthors": "with D. Park and S. Tian",
+      "links": [
+        {
+          "label": "Read the post",
+          "url": "https://suara.seacen.org/when-debt-ties-the-central-banks-hands/",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "institution": "ADB",
+      "inst_abbr": "ADB",
+      "date": "11 November 2026",
+      "title": "Why High Debt Can Make Inflation Harder to Beat",
+      "venue": "Asian Development Blog",
+      "coauthors": "with J. K. Galimberti and S. Tian",
+      "links": [
+        {
+          "label": "Read the post",
+          "url": "https://blogs.adb.org/blog/why-high-debt-can-make-inflation-harder-beat",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "institution": "ADB",
+      "inst_abbr": "ADB",
       "date": "27 October 2026",
       "title": "Today’s Factory Price Rises Could Still Be Hitting Household Budgets in 2 Years",
       "venue": "Asian Development Blog",
