@@ -73,6 +73,10 @@
       {
         "id": "education",
         "title": "Education"
+      },
+      {
+        "id": "editorial",
+        "title": "Editorial service"
       }
     ]
   },
@@ -772,6 +776,26 @@
         "degree": "BA in Economics",
         "institution": "Boğaziçi University",
         "city": "Istanbul"
+      }
+    ],
+    "editorial": [
+      {
+        "section": "editorial",
+        "years": "",
+        "journal": "Asian Journal of Economics and Banking",
+        "abbr": "AJEB",
+        "role": "Member, Editorial Advisory Board",
+        "publisher": "Emerald Publishing",
+        "url": "https://www.emerald.com/ajeb/pages/editorial-board"
+      },
+      {
+        "section": "editorial",
+        "years": "",
+        "journal": "Asian Journal of Applied Financial Econometrics",
+        "abbr": "AJAFE",
+        "role": "Member, Editorial Board",
+        "publisher": "Ho Chi Minh University of Banking",
+        "url": "https://ajeb.edu.vn/AJAFE/editorial-board"
       }
     ]
   },
