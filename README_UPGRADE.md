@@ -7,8 +7,8 @@ GitHub Pages (`.nojekyll`, `CNAME`). Push to master and the live site updates wi
 
 1. Edit `src/content.json`. Entries appear in file order. `research` and `policy` entries carry a
    `"section"` id that must match an id under `sections` in `content.json`; the groups render in the order
-   listed there. Blog posts live in the `blogs` list. The CV tab comes from the `cv` object: `employment`
-   and `education` lists, grouped by `sections.cv`, plus the `pdf` link. `panel_titles` optionally gives a
+   listed there. Blog posts live in the `blogs` list. The CV tab comes from the `cv` object: `employment`,
+   `education` and `editorial` lists, grouped by `sections.cv`, plus the `pdf` link. `panel_titles` optionally gives a
    panel a heading other than its tab label (the CV tab is headed "Curriculum Vitae").
 2. Run `python -I src/build_site.py` (standard library only; any working directory).
 3. Commit `src/content.json` and `index.html` together.
