@@ -22,7 +22,7 @@ To add an item
    copy. Entries appear in file order. Research and policy entries carry a "section" id that
    must match an id in content["sections"][tab]; sections render as titled groups in the order
    listed there, and an unknown id is an error. Blog posts live in the "blogs" list. The "cv"
-   object holds the CV tab: "employment" and "education" lists, grouped by
+   object holds the CV tab: "employment", "education" and "editorial" lists, grouped by
    content["sections"]["cv"], and the "pdf" link shown below them.
 2. Run  python -I src/build_site.py .
 3. Commit src/content.json and index.html together.
@@ -518,10 +518,12 @@ def _panels(content):
         for b in content["blogs"])
     C = content["cv"]
     cv = _grouped(
-        C["employment"] + C["education"], content["sections"]["cv"],
+        C["employment"] + C["education"] + C.get("editorial", []), content["sections"]["cv"],
         lambda e: _log(e["institution"], None, e["inst_abbr"], e["inst_abbr"].lower(), e["years"], e["position"],
                        esc(e["city"]), _subs(e.get("roles")), "")
         if e["section"] == "employment" else
+        _log(e["journal"], e.get("url"), "", "", e.get("years", ""), e["role"], esc(e["publisher"]), "", "")
+        if e["section"] == "editorial" else
         _log(e["degree"], None, "", "", e["years"], e["institution"], esc(e["city"]), "", ""))
     cv += f'<div class="links cv-pdf"><a class="lnk primary" {_href(C["pdf"]["url"])}>{esc(C["pdf"]["label"])}</a></div>'
     kind = {"codes": "Codes", "replication": "Replication"}
